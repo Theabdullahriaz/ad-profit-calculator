@@ -1,4 +1,4 @@
-# Ad profit calculator
+# Break-even ROAS and ad profit calculator
 
 A free calculator for online store owners. It answers one question: **what can you pay for one order and still make money?**
 
@@ -26,4 +26,4 @@ break-even ROAS       = order value ÷ money left before ads
 
 It does not include rent, salaries or tax.
 
-Made by Abdullah Riaz, performance marketer.
+Made by [Abdullah Riaz](https://github.com/Theabdullahriaz), performance marketer in Karachi, Pakistan.
