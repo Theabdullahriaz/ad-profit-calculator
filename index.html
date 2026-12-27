@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad profit calculator</title>
+<meta name="claude:search" content="A calculator for online store owners. Enter price, product cost, shipping, payment fee and cancelled orders, and a paper receipt shows the break-even ROAS, the most you can pay per order, and profit at your current ad cost. Clean white page with a light receipt and a light blue highlight. Also called a break-even ROAS or CPA calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#0f1b2d;border-top:8px solid #0f1b2d;font:17px/1.5 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:clamp(28px,5vw,60px) max(4vw,16px);display:grid;gap:34px}
+h1{font:400 clamp(38px,7vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 12px}h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 10px}p{margin:0;max-width:60ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}label{display:grid;gap:5px;font-weight:700;font-size:15px;align-content:end}
+input,select{width:100%;height:50px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;color:#0f1b2d;font:600 18px "Instrument Sans",Arial,sans-serif;padding:0 12px}:focus-visible{outline:3px solid #2f69bd;outline-offset:1px}
+.r{background:#f1f5fb;font:500 17px/1.4 "JetBrains Mono",monospace;padding:26px 24px 34px;align-self:start;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.r div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.r b{white-space:nowrap;flex:none;font-weight:800}.r hr{border:0;border-top:2px dashed #0f1b2d;margin:12px 0}
+.big{display:block!important}.big b{display:inline-block;font-size:clamp(46px,11vw,66px);line-height:1.15;background:#cfe0f8;padding:0 12px;letter-spacing:-.04em}
+#msg{font:700 17px/1.45 "Instrument Sans",Arial,sans-serif;display:block}
+.how{border-top:1.5px solid #d5deea;padding-top:22px}.how li{margin:6px 0}.how ul{padding-left:20px;margin:0;max-width:66ch}
+@media(min-width:820px){main{grid-template-columns:1.1fr 1fr;gap:54px}.how{grid-column:1/-1}}
+</style></head><body><main>
+<section><h1>What can you pay for one order?</h1><p>Many stores with a "good" ROAS still lose money. Put in your numbers and see the lowest ROAS you need.</p>
+<form id="f">
+<label for="cur">Currency<select id="cur"><option value="$">US dollar</option><option value="£">British pound</option><option value="€">Euro</option><option value="AED ">UAE dirham</option><option value="Rs ">Pakistani rupee</option></select></label>
+<label for="price">Average order value<input id="price" type="number" inputmode="decimal" min="0" step="any" value="60"></label>
+<label for="cost">Product cost per order<input id="cost" type="number" inputmode="decimal" min="0" step="any" value="18"></label>
+<label for="ship">Shipping and packing<input id="ship" type="number" inputmode="decimal" min="0" step="any" value="7"></label>
+<label for="fee">Payment fee (%)<input id="fee" type="number" inputmode="decimal" min="0" max="100" step="any" value="3"></label>
+<label for="ret">Cancelled or returned (%)<input id="ret" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></label>
+<label for="goal">Profit you want (% of sales)<input id="goal" type="number" inputmode="decimal" min="0" max="100" step="any" value="15"></label>
+<label for="cpa">Ad cost per order now<input id="cpa" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+</form></section>
+<section class="r" aria-live="polite"><div class="big"><span>You need at least this ROAS</span><br><b id="be"></b></div><hr>
+<div><span>Money left before ads</span><b id="c"></b></div><div><span>Most you can pay per order</span><b id="mx"></b></div><hr>
+<div><span>Ad cost for your profit goal</span><b id="tc"></b></div><div><span>ROAS for your profit goal</span><b id="tr"></b></div><hr>
+<div><span>Your ROAS now</span><b id="rn"></b></div><div><span>Profit per order now</span><b id="pn"></b></div><hr><div id="msg"></div></section>
+<section class="how"><h2>How it works</h2><ul>
+<li>The numbers above are only an example. Change them to yours.</li>
+<li>Money left before ads = delivered share × (order value − product cost − payment fee) − shipping.</li>
+<li>Break-even ROAS = order value ÷ money left before ads.</li>
+<li>Shipping is counted on every order, even returned ones. Returned products are counted as sold again. If yours can't be sold again, add that loss to the product cost.</li>
+<li>It does not include rent, salaries or tax. Nothing you type leaves your browser.</li></ul></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>Math.max(0,parseFloat($(i).value)||0);
+function calc(p){const d=1-Math.min(100,p.ret)/100,c=d*(p.price-p.cost-p.price*p.fee/100)-p.ship,t=c-p.price*d*p.goal/100;
+return{c,be:c>0?p.price/c:null,t,tr:t>0?p.price/t:null,now:p.cpa>0?p.price/p.cpa:null,pn:c-p.cpa}}
+const draw=()=>{const p=Object.fromEntries(['price','cost','ship','fee','ret','goal','cpa'].map(k=>[k,v(k)])),r=calc(p),u=$('cur').value,
+m=x=>(x<0?'-':'')+u+Math.abs(x).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}),x=n=>n==null?'none':n.toFixed(2)+'x';
+$('be').textContent=r.be?(Math.ceil(r.be*100-1e-6)/100).toFixed(2)+'x':'none';$('c').textContent=m(r.c);$('mx').textContent=r.c>0?m(r.c):'none';$('tc').textContent=r.t>0?m(r.t):'none';$('tr').textContent=x(r.tr);$('rn').textContent=x(r.now);$('pn').textContent=m(r.pn);
+$('msg').textContent=r.c<=0?'You lose money before any ad runs. Fix price, cost or shipping first.':r.pn<0?'You lose '+m(-r.pn)+' on every order. Lower your ad cost or raise your order value.':r.t>0&&p.cpa<=r.t?'You make money and reach your profit goal. You can test a higher budget slowly.':'You make money, but less than your goal. Try bundles to raise order value first.'};
+$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());draw();
+}
+</script></body></html>
