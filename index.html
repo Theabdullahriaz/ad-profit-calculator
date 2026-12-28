@@ -17,7 +17,7 @@ form{margin-top:24px;display:grid;gap:26px}fieldset{border:0;margin:0;padding:0}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px 16px}.g>div{display:grid;align-content:start;gap:5px}label{font-weight:700;font-size:15px;line-height:1.3}small{font-size:14px;line-height:1.35;color:#4c5d70;min-height:1.35em}small.bad{color:#b3261e;font-weight:700}
 .i{display:flex;height:50px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;overflow:hidden}.i:focus-within{outline:3px solid #2f69bd;outline-offset:1px}
 input,select{font:600 18px "Instrument Sans",Arial,sans-serif;color:#0f1b2d;border:0;background:none;padding:0 12px;border-radius:0}.i input{flex:1;width:100%;outline:0}.i input::placeholder{color:#5b6b7c;font-weight:400}.i>i{align-self:center;padding-right:12px;font-style:normal;font-weight:600;color:#4c5d70}
-.i select{flex:none;font-size:16px}.i .u{background:#cfe0f8;border-left:1.5px solid #7d8f95;padding:0 6px;cursor:pointer;outline-offset:-4px}#cur{flex:1;width:100%}
+.i select{flex:none;font-size:16px}.i .u{background:#cfe0f8;border-left:1.5px solid #7d8f95;padding:0 6px;cursor:pointer;outline-offset:-4px}#cur,#refused{flex:1;width:100%}
 summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";font:400 24px/1 Anton,sans-serif}details[open] summary::before{content:"\2212"}details .g{margin-top:8px}
 .b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.b span{font-weight:700;font-size:15px;margin-right:4px}button{min-height:44px;padding:0 14px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;color:inherit;font:700 15px "Instrument Sans",Arial,sans-serif;cursor:pointer}button[aria-pressed=true]{background:#0f1b2d;border-color:#0f1b2d;color:#fff}button:disabled{opacity:.45;cursor:default}
 .pl{border-top:1.5px solid #d5deea;padding-top:26px}.pl .b{margin:0 0 16px}.pl table{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 0}.pl thead,.pl tbody{display:contents}
@@ -47,6 +47,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;
 <div><label for="orders">Orders last month</label><span class="i"><input id="orders" type="text" autocomplete="off"><i id="orders-s"></i></span><small id="orders-h"></small></div>
 <div><label for="aov">Average order value</label><span class="i"><input id="aov" type="text" autocomplete="off"><i id="aov-s"></i></span><small id="aov-h"></small></div>
 <div><label for="ret">Cancelled or returned</label><span class="i"><input id="ret" type="text" autocomplete="off"><i id="ret-s">%</i></span><small id="ret-h"></small></div>
+<div><label for="refused">Delivery on refused parcels</label><span class="i"><select id="refused"><option value="no">Not charged</option><option value="yes">Charged</option></select></span><small id="refused-h"></small></div>
 </div></fieldset>
 <fieldset><legend>Your costs</legend><p>Use the blue button in each box to say what your number is: a percent of sales, an amount per order, or a total for the month.</p>
 <div class="b" style="margin-bottom:16px"><span>Set all to</span><button type="button" data-all="p">%</button><button type="button" data-all="o">Per order</button><button type="button" data-all="m">Per month</button><small id="alln" role="status" style="flex-basis:100%;min-height:0"></small></div><div class="g">
@@ -82,6 +83,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;
 <li>You can type short forms: 2.3 cr, 2.3 crore, 23 million, 23m, 33 lakh, 33 lac or 50k.</li>
 <li>Sales means all orders placed, before cancellations. This is close to what ad platforms report. If your sales number is already after cancellations, type 0 in cancelled or returned.</li>
 <li>Percent always means percent of sales. Ad spend of 50% is the same as a 2x ROAS.</li>
+<li>Ads are counted on every order. Shipping depends on your courier deal: choose if refused parcels are charged or not.</li>
 <li>Product cost and fees typed as a percent or per order are counted on delivered orders only. A monthly total is used exactly as you type it.</li>
 <li>Returned products are counted as sold again. If yours can't be sold again, add that loss to the product cost.</li>
 <li>The big ROAS number follows your profit goal. With no goal, or 0, it shows the ROAS where you only break even.</li>
@@ -100,6 +102,9 @@ const blank=Object.fromEntries(all.map(k=>[k,null]));
 const example={...blank,sales:54000,aov:60,ret:8,cost:30,ship:7,fee:3,cpa:12600,sal:3600,fix:1500,goal:8};
 const exampleRs={...blank,sales:5000000,aov:5000,ret:20,cost:40,ship:250,fee:2,cpa:750000,sal:250000,fix:100000,goal:6};
 let val={...example},unit={...units},view='m',edited=false,bad={},S;
+// Does the courier charge for refused parcels? null = not chosen yet: usually no in Pakistan, usually yes elsewhere.
+let refused=null;
+const charged=()=>(refused??($('cur').value==='Rs '?'no':'yes'))==='yes';
 
 const words={thousand:1e3,k:1e3,lakhs:1e5,lacs:1e5,lkh:1e5,lk:1e5,millions:1e6,mln:1e6,mn:1e6,crores:1e7,crs:1e7,billions:1e9,bn:1e9};
 // Unfinished words count too ("2.3 cro"), so results don't jump while someone is typing.
@@ -119,7 +124,7 @@ function solve(){
   return{sales:sales||0,orders:orders||0,aov:aov||0,d:1-(val.ret||0)/100};
 }
 const base=u=>u==='p'?100:u==='o'?S.aov:S.sales;
-const onDelivered=(k,u)=>(k==='cost'||k==='fee')&&u!=='m'?S.d:1;
+const onDelivered=(k,u)=>(k==='cost'||k==='fee'||(k==='ship'&&!charged()))&&u!=='m'?S.d:1;
 // Every cost becomes a share of sales, so any mix of units adds up. null = cannot be worked out yet.
 const share=k=>!val[k]?0:base(unit[k])?val[k]/base(unit[k])*onDelivered(k,unit[k]):null;
 const inUnit=(k,u)=>{const x=share(k),f=onDelivered(k,u);return x==null||!base(u)||!f?null:x/f*base(u)};
@@ -137,6 +142,8 @@ function draw(){
   const hint=(k,t)=>{if(tiny(k)&&!bad[k]){$(k+'-h').className='bad';$(k+'-h').textContent='Only Rs '+val[k].toLocaleString('en')+'? Add k, lakh or cr';return}const h=$(k+'-h');h.className=bad[k]?'bad':'';h.textContent=bad[k]?'Type a number, like '+(rs?'33 lakh':'5000'):t};
 
   // Hints and unit buttons
+  $('refused').value=charged()?'yes':'no';
+  $('refused-h').textContent=charged()?'Shipping counts on every order':'Shipping counts on delivered orders only';
   $('sales-s').textContent=$('aov-s').textContent=c;
   for(const k of['sales','orders','aov'])$(k).placeholder=val[k]==null&&S[k]?Math.round(S[k]).toLocaleString('en'):'';
   hint('sales',val.sales==null?(S.sales?'Worked out from orders × order value: '+m(S.sales):''):rs&&val.sales>=1e5?'= '+m(val.sales):'');
@@ -161,7 +168,7 @@ function draw(){
   const net=S.d,gross=net-q('cost'),cm1=gross-q('ship')-q('ware')-q('fee'),cm2=cm1-q('cpa')-q('tech'),ebitda=cm2-q('sal')-q('fix'),ebit=ebitda-q('dep'),pbt=ebit-q('int'),tax=Math.max(0,pbt)*(val.tax||0)/100;
   total('Sales',1,'All orders placed');line('Cancelled or returned','ret',1-net);
   total('Delivered sales',net,'Money that really comes in');line('Product cost (COGS)','cost',q('cost'),'cost');
-  total('Gross margin',gross,'After buying or making the product');line('Shipping and packing','ship',q('ship'));line('Warehousing','ware',q('ware'));line('Payment and platform fees','fee',q('fee'),'fee');
+  total('Gross margin',gross,'After buying or making the product');line('Shipping and packing','ship',q('ship'),!charged());line('Warehousing','ware',q('ware'));line('Payment and platform fees','fee',q('fee'),'fee');
   total('Contribution margin 1',cm1,'After getting the order to the customer');line('Ad spend','cpa',q('cpa'));line('Software and technology','tech',q('tech'));
   total('Contribution margin 2',cm2,'After ads. This pays your team and rent');line('Salaries','sal',q('sal'));line('Rent and other fixed costs','fix',q('fix'));
   total('EBITDA',ebitda,'Profit from running the business');line('Depreciation','dep',q('dep'));
@@ -232,7 +239,7 @@ const trio=k=>{
 };
 const text=k=>val[k]==null?'':(Math.round(val[k]*100)/100).toLocaleString('en');
 const fill=()=>{for(const k of all)$(k).value=text(k);bad={}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({val,unit,view,cur:$('cur').value}))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({val,unit,view,refused,cur:$('cur').value}))}catch{}};
 const setUnit=(k,u)=>{const x=val[k]==null?null:inUnit(k,u);if(val[k]!=null&&x==null)return val[k]===0?(unit[k]=u):null;val[k]=x;unit[k]=u};
 const done=()=>{draw();if(edited)save()};
 
@@ -252,6 +259,7 @@ document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()
   $('alln').textContent=costs.some(k=>val[k]&&unit[k]!==b.dataset.all)?'Some numbers stayed the same. Add '+(b.dataset.all==='m'?'sales last month':b.dataset.all==='o'?'average order value':'your sales numbers')+' first, so they can convert.':'';}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;done()}));
 $('cur').addEventListener('change',e=>{if(!edited){val={...(e.target.value==='Rs '?exampleRs:example)};unit={...units};fill()}done()});
+$('refused').addEventListener('change',e=>{refused=e.target.value;edited=true;done()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('clear').addEventListener('click',()=>{$('alln').textContent='';val={...blank};edited=true;fill();done();$('sales').focus()});
 try{
@@ -259,7 +267,7 @@ try{
   if(o&&o.val){
     for(const k of all)val[k]=Number.isFinite(o.val[k])?o.val[k]:null;
     for(const k of costs)if(['p','o','m'].includes(o.unit?.[k]))unit[k]=o.unit[k];
-    view=o.view==='o'?'o':'m';edited=true;
+    view=o.view==='o'?'o':'m';refused=['yes','no'].includes(o.refused)?o.refused:null;edited=true;
   }else{
     // Numbers saved by the earlier version
     const old=JSON.parse(localStorage.getItem('ad-profit-calculator'));
