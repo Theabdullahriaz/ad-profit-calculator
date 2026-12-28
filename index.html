@@ -1,58 +1,273 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Break-Even ROAS Calculator for Online Stores | Abdullah Riaz</title>
-<meta name="description" content="Free break-even ROAS and CPA calculator for ecommerce stores. See the lowest ROAS you need and the most you can pay for one order. By Abdullah Riaz.">
+<meta name="description" content="Free break-even ROAS and CPA calculator for ecommerce stores. Type costs as a percent, per order or per month, and see the lowest ROAS you need and a full income statement. By Abdullah Riaz.">
 <meta name="author" content="Abdullah Riaz">
 <link rel="canonical" href="https://theabdullahriaz.github.io/ad-profit-calculator/">
 <meta property="og:type" content="website"><meta property="og:title" content="Break-Even ROAS Calculator for Online Stores"><meta property="og:description" content="Free. See the lowest ROAS you need and the most you can pay for one order."><meta property="og:url" content="https://theabdullahriaz.github.io/ad-profit-calculator/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Break-Even ROAS Calculator","url":"https://theabdullahriaz.github.io/ad-profit-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Abdullah Riaz","jobTitle":"Performance Marketer","url":"https://github.com/Theabdullahriaz","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/theabdullahriaz/","https://www.upwork.com/freelancers/~018483c59e8d44001c"]}}</script>
-<meta name="claude:search" content="A calculator for online store owners. Enter price, product cost, shipping, payment fee and cancelled orders, and a paper receipt shows the break-even ROAS, the most you can pay per order, and profit at your current ad cost. Clean white page with a light receipt and a light blue highlight. Also called a break-even ROAS or CPA calculator.">
+<meta name="claude:search" content="A calculator for online store owners. Each cost has its own button: type it as a percent, per order, or as a monthly total, and lakh or crore works too. It shows the break-even ROAS and a full income statement from sales to profit after tax, with contribution margins and EBITDA. Clean white page with light blue bars. Also called a break-even ROAS, CPA or P and L calculator.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:#0f1b2d;border-top:8px solid #0f1b2d;font:17px/1.5 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
 main{max-width:1080px;margin:auto;padding:clamp(28px,5vw,60px) max(4vw,16px);display:grid;gap:34px}
 h1{font:400 clamp(38px,7vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 12px}h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 10px}p{margin:0;max-width:60ch}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}label{display:grid;gap:5px;font-weight:700;font-size:15px;align-content:end}
-input,select{width:100%;height:50px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;color:#0f1b2d;font:600 18px "Instrument Sans",Arial,sans-serif;padding:0 12px}:focus-visible{outline:3px solid #2f69bd;outline-offset:1px}
+form{margin-top:24px;display:grid;gap:26px}fieldset{border:0;margin:0;padding:0}legend{font:400 21px/1.2 Anton,Impact,sans-serif;padding:0;margin-bottom:10px}legend+p,.sub{font-size:15px;color:#4c5d70;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px 16px}.g>div{display:grid;align-content:start;gap:5px}label{font-weight:700;font-size:15px;line-height:1.3}small{font-size:14px;line-height:1.35;color:#4c5d70;min-height:1.35em}small.bad{color:#b3261e;font-weight:700}
+.i{display:flex;height:50px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;overflow:hidden}.i:focus-within{outline:3px solid #2f69bd;outline-offset:1px}
+input,select{font:600 18px "Instrument Sans",Arial,sans-serif;color:#0f1b2d;border:0;background:none;padding:0 12px;border-radius:0}.i input{flex:1;width:100%;outline:0}.i input::placeholder{color:#5b6b7c;font-weight:400}.i>i{align-self:center;padding-right:12px;font-style:normal;font-weight:600;color:#4c5d70}
+.i select{flex:none;font-size:16px}.i .u{background:#cfe0f8;border-left:1.5px solid #7d8f95;padding:0 6px;cursor:pointer;outline-offset:-4px}#cur{flex:1;width:100%}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";font:400 24px/1 Anton,sans-serif}details[open] summary::before{content:"\2212"}details .g{margin-top:8px}
+.b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.b span{font-weight:700;font-size:15px;margin-right:4px}button{min-height:44px;padding:0 14px;border:1.5px solid #7d8f95;border-radius:6px;background:#fff;color:inherit;font:700 15px "Instrument Sans",Arial,sans-serif;cursor:pointer}button[aria-pressed=true]{background:#0f1b2d;border-color:#0f1b2d;color:#fff}button:disabled{opacity:.45;cursor:default}
+.pl{border-top:1.5px solid #d5deea;padding-top:26px}.pl .b{margin:0 0 16px}.pl table{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 0}.pl thead,.pl tbody{display:contents}
+.pl tr{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;position:relative;z-index:0;min-height:42px}.pl tr::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0);background:#e3e7ed;z-index:-1}
+.pl th,.pl td{padding:7px 12px;text-align:right;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}.pl th:first-child{text-align:left;white-space:normal;padding-left:32px}.pl thead tr{min-height:0}.pl thead *{font-size:14px;color:#4c5d70;padding-block:0}.pl thead th:first-child{padding-left:12px}
+.pl .t{background:#f1f5fb}.pl .t::before{background:#cfe0f8}.pl .t>*{font-weight:700;font-size:18px;padding-block:9px}.pl .t th:first-child,.pl .goal th:first-child{padding-left:12px}.pl .t small{display:block;font-weight:400;min-height:0;color:#33445a}.pl .e>*{color:#5b6b7c}.pl .goal>*{font-weight:700}
+.pl .last::before{background:#7fa3d6}.pl .neg::before{background:#f9d5d0}.pl .neg td{color:#a3211a}
+.hn{margin:24px 0 30px}.hn p{font:400 clamp(22px,4.4vw,30px)/1.2 Anton,Impact,sans-serif;max-width:none;margin-bottom:14px}.st{display:flex;gap:2px;height:76px;position:relative}.st div{display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
+.st em{position:absolute;inset:-6px auto -6px 0;border-left:3px dashed #a3211a}.lg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 32px}.lg li{display:flex;align-items:center;gap:10px;min-height:32px}.lg i{width:16px;height:16px;flex:none}.lg b{margin-left:auto;white-space:nowrap}.lg .bad{color:#a3211a}
+#bar{display:none}@media(max-width:819px){body{padding-bottom:76px}#bar{display:flex;justify-content:space-between;gap:10px;position:fixed;inset:auto 0 0;background:#0f1b2d;color:#fff;padding:10px max(4vw,16px);z-index:2}#bar span{font-size:13px;line-height:1.3;color:#cfe0f8}#bar b{display:block;font-size:17px;color:#fff;white-space:nowrap}}
+@media(max-width:700px){.pl th,.pl td{padding-inline:8px}.pl th:first-child{padding-left:20px}.pl .t>*{font-size:16px}.st{height:64px}.st div{font-size:15px}}
 .r{background:#f1f5fb;font:500 17px/1.4 "JetBrains Mono",monospace;padding:26px 24px 34px;align-self:start;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
-.r div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.r b{white-space:nowrap;flex:none;font-weight:800}.r hr{border:0;border-top:2px dashed #0f1b2d;margin:12px 0}
+.r div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.r [hidden]{display:none}.big .no{font-size:clamp(28px,8vw,36px);letter-spacing:-.02em;padding-block:8px}.r b{white-space:nowrap;flex:none;font-weight:800}.r hr{border:0;border-top:2px dashed #0f1b2d;margin:12px 0}
 .big{display:block!important}.big b{display:inline-block;font-size:clamp(46px,11vw,66px);line-height:1.15;background:#cfe0f8;padding:0 12px;letter-spacing:-.04em}
-#msg{font:700 17px/1.45 "Instrument Sans",Arial,sans-serif;display:block}
+#note{display:block;font:400 15px/1.45 "Instrument Sans",Arial,sans-serif}#note:empty{display:none}#msg{font:700 17px/1.45 "Instrument Sans",Arial,sans-serif;display:block}
 .how{border-top:1.5px solid #d5deea;padding-top:22px}.how li{margin:6px 0}.how ul{padding-left:20px;margin:0;max-width:66ch}
-@media(min-width:820px){main{grid-template-columns:1.1fr 1fr;gap:54px}.how{grid-column:1/-1}}
+@media(min-width:820px){main{grid-template-columns:1.1fr 1fr;gap:54px}.how,.pl{grid-column:1/-1}}
+@media(min-width:820px) and (min-height:640px){.r{position:sticky;top:16px}}
+@media(max-width:420px){.r{padding:22px 16px 32px;font-size:15px}}
 </style></head><body><main>
 <section><h1>What can you pay for one order?</h1><p>Many stores with a "good" ROAS still lose money. Put in your numbers and see the lowest ROAS you need.</p>
 <form id="f">
-<label for="cur">Currency<select id="cur"><option value="$">US dollar</option><option value="£">British pound</option><option value="€">Euro</option><option value="AED ">UAE dirham</option><option value="Rs ">Pakistani rupee</option></select></label>
-<label for="price">Average order value<input id="price" type="number" inputmode="decimal" min="0" step="any" value="60"></label>
-<label for="cost">Product cost per order<input id="cost" type="number" inputmode="decimal" min="0" step="any" value="18"></label>
-<label for="ship">Shipping and packing<input id="ship" type="number" inputmode="decimal" min="0" step="any" value="7"></label>
-<label for="fee">Payment fee (%)<input id="fee" type="number" inputmode="decimal" min="0" max="100" step="any" value="3"></label>
-<label for="ret">Cancelled or returned (%)<input id="ret" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></label>
-<label for="goal">Profit you want (% of sales)<input id="goal" type="number" inputmode="decimal" min="0" max="100" step="any" value="15"></label>
-<label for="cpa">Ad cost per order now<input id="cpa" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+<fieldset><legend>Your sales</legend><p>Fill any two of sales, orders and order value. The third is worked out for you. Short forms like 2.3 cr, 23m or 50k work. Only have percentages? Leave them empty.</p><div class="g">
+<div><label for="cur">Currency</label><span class="i"><select id="cur"><option value="$">US dollar</option><option value="£">British pound</option><option value="€">Euro</option><option value="AED ">UAE dirham</option><option value="Rs ">Pakistani rupee</option></select></span><small></small></div>
+<div><label for="sales">Sales last month</label><span class="i"><input id="sales" type="text" autocomplete="off"><i id="sales-s"></i></span><small id="sales-h"></small></div>
+<div><label for="orders">Orders last month</label><span class="i"><input id="orders" type="text" autocomplete="off"><i id="orders-s"></i></span><small id="orders-h"></small></div>
+<div><label for="aov">Average order value</label><span class="i"><input id="aov" type="text" autocomplete="off"><i id="aov-s"></i></span><small id="aov-h"></small></div>
+<div><label for="ret">Cancelled or returned</label><span class="i"><input id="ret" type="text" autocomplete="off"><i id="ret-s">%</i></span><small id="ret-h"></small></div>
+</div></fieldset>
+<fieldset><legend>Your costs</legend><p>Use the blue button in each box to say what your number is: a percent of sales, an amount per order, or a total for the month.</p>
+<div class="b" style="margin-bottom:16px"><span>Set all to</span><button type="button" data-all="p">%</button><button type="button" data-all="o">Per order</button><button type="button" data-all="m">Per month</button></div><div class="g">
+<div><label for="cost">Product cost</label><span class="i"><input id="cost" type="text" autocomplete="off"><select class="u" id="cost-u" aria-label="Product cost: unit"></select></span><small id="cost-h"></small></div>
+<div><label for="ship">Shipping and packing</label><span class="i"><input id="ship" type="text" autocomplete="off"><select class="u" id="ship-u" aria-label="Shipping and packing: unit"></select></span><small id="ship-h"></small></div>
+<div><label for="fee">Payment and platform fees</label><span class="i"><input id="fee" type="text" autocomplete="off"><select class="u" id="fee-u" aria-label="Payment and platform fees: unit"></select></span><small id="fee-h"></small></div>
+<div><label for="cpa">Ad spend</label><span class="i"><input id="cpa" type="text" autocomplete="off"><select class="u" id="cpa-u" aria-label="Ad spend: unit"></select></span><small id="cpa-h"></small></div>
+<div><label for="sal">Salaries</label><span class="i"><input id="sal" type="text" autocomplete="off"><select class="u" id="sal-u" aria-label="Salaries: unit"></select></span><small id="sal-h"></small></div>
+<div><label for="fix">Rent and other fixed costs</label><span class="i"><input id="fix" type="text" autocomplete="off"><select class="u" id="fix-u" aria-label="Rent and other fixed costs: unit"></select></span><small id="fix-h"></small></div>
+</div>
+<details id="more"><summary>More costs: storage, software, loan, tax</summary><div class="g">
+<div><label for="ware">Warehousing</label><span class="i"><input id="ware" type="text" autocomplete="off"><select class="u" id="ware-u" aria-label="Warehousing: unit"></select></span><small id="ware-h"></small></div>
+<div><label for="tech">Software and technology</label><span class="i"><input id="tech" type="text" autocomplete="off"><select class="u" id="tech-u" aria-label="Software and technology: unit"></select></span><small id="tech-h"></small></div>
+<div><label for="dep">Depreciation</label><span class="i"><input id="dep" type="text" autocomplete="off"><select class="u" id="dep-u" aria-label="Depreciation: unit"></select></span><small id="dep-h"></small></div>
+<div><label for="int">Loan interest</label><span class="i"><input id="int" type="text" autocomplete="off"><select class="u" id="int-u" aria-label="Loan interest: unit"></select></span><small id="int-h"></small></div>
+<div><label for="tax">Tax on profit</label><span class="i"><input id="tax" type="text" autocomplete="off"><i id="tax-s">%</i></span><small id="tax-h"></small></div>
+</div></details></fieldset>
+<fieldset><legend>Your goal</legend><div class="g">
+<div><label for="goal">Profit you want before tax</label><span class="i"><input id="goal" type="text" autocomplete="off"><select class="u" id="goal-u" aria-label="Profit you want before tax: unit"></select></span><small id="goal-h"></small></div>
+</div></fieldset>
+<div class="b"><button type="button" id="clear">Clear all numbers</button></div>
 </form></section>
-<section class="r" aria-live="polite"><div class="big"><span>You need at least this ROAS</span><br><b id="be"></b></div><hr>
-<div><span>Money left before ads</span><b id="c"></b></div><div><span>Most you can pay per order</span><b id="mx"></b></div><hr>
-<div><span>Ad cost for your profit goal</span><b id="tc"></b></div><div><span>ROAS for your profit goal</span><b id="tr"></b></div><hr>
-<div><span>Your ROAS now</span><b id="rn"></b></div><div><span>Profit per order now</span><b id="pn"></b></div><hr><div id="msg"></div></section>
+<div class="rc"><section class="r"><div class="big"><span id="bl">You need at least this ROAS</span><br><b id="be"></b></div><hr>
+<div><span>Your ROAS now</span><b id="rn"></b></div><div><span>Ad spend now</span><b id="an"></b></div><div id="tcr"><span>Ad spend for your goal</span><b id="tc"></b></div><div><span>Most ad spend before you lose money</span><b id="mx"></b></div><div id="mxr"><span>Most per order</span><b id="mo"></b></div><hr>
+<div><span>ROAS to break even</span><b id="tr"></b></div><hr>
+<div><span>Profit before tax</span><b id="pn"></b></div><hr><div id="msg" role="status"></div><div id="note"></div></section></div>
+<section class="pl"><h2>Your income statement</h2><div class="hn"><p id="hs"></p><div class="st" id="st" aria-hidden="true"></div><ul class="lg" id="lg"></ul></div>
+<p class="sub">From sales down to the money you keep. Blue rows are what is left after each step. A longer bar means more money.</p>
+<div class="b" id="vb"><span>Show</span><button type="button" data-view="m">Full month</button><button type="button" data-view="o">Average order</button></div>
+<table><thead><tr><th scope="col">Line</th><th scope="col" id="ch"></th><th scope="col">% of sales</th></tr></thead><tbody id="tb"></tbody></table></section>
 <section class="how"><h2>How it works</h2><ul>
 <li>The numbers above are only an example. Change them to yours.</li>
-<li>Money left before ads = delivered share × (order value − product cost − payment fee) − shipping.</li>
-<li>Break-even ROAS = order value ÷ money left before ads.</li>
-<li>Shipping is counted on every order, even returned ones. Returned products are counted as sold again. If yours can't be sold again, add that loss to the product cost.</li>
-<li>It does not include rent, salaries or tax. Nothing you type leaves your browser.</li></ul><p style="margin-top:22px">Free break-even ROAS calculator by <a style="color:inherit;font-weight:700" href="https://github.com/Theabdullahriaz">Abdullah Riaz, performance marketer</a> in Karachi, Pakistan.</p></section>
+<li>You can type short forms: 2.3 cr, 2.3 crore, 23 million, 23m, 33 lakh, 33 lac or 50k.</li>
+<li>Sales means all orders placed, before cancellations. This is close to what ad platforms report. If your sales number is already after cancellations, type 0 in cancelled or returned.</li>
+<li>Percent always means percent of sales. Ad spend of 50% is the same as a 2x ROAS.</li>
+<li>Product cost and fees typed as a percent or per order are counted on delivered orders only. A monthly total is used exactly as you type it.</li>
+<li>Returned products are counted as sold again. If yours can't be sold again, add that loss to the product cost.</li>
+<li>The big ROAS number follows your profit goal. With no goal, or 0, it shows the ROAS where you only break even.</li>
+<li>Break-even ROAS = sales ÷ (sales − cancelled orders − every cost except ads and tax).</li>
+<li>Tax is only counted when there is a profit. This is a planning tool, not an official account. Your numbers are saved only in this browser.</li></ul><p style="margin-top:22px">Free break-even ROAS calculator by <a style="color:inherit;font-weight:700" href="https://github.com/Theabdullahriaz">Abdullah Riaz, performance marketer</a> in Karachi, Pakistan.</p></section>
 </main>
+<div id="bar" aria-hidden="true"><span>ROAS you need<b id="b1"></b></span><span>ROAS now<b id="b2"></b></span><span>Profit before tax<b id="b3"></b></span></div>
 <script>
 {
-const $=i=>document.getElementById(i),v=i=>Math.max(0,parseFloat($(i).value)||0);
-function calc(p){const d=1-Math.min(100,p.ret)/100,c=d*(p.price-p.cost-p.price*p.fee/100)-p.ship,t=c-p.price*d*p.goal/100;
-return{c,be:c>0?p.price/c:null,t,tr:t>0?p.price/t:null,now:p.cpa>0?p.price/p.cpa:null,pn:c-p.cpa}}
-const draw=()=>{const p=Object.fromEntries(['price','cost','ship','fee','ret','goal','cpa'].map(k=>[k,v(k)])),r=calc(p),u=$('cur').value,
-m=x=>(x<0?'-':'')+u+Math.abs(x).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}),x=n=>n==null?'none':n.toFixed(2)+'x';
-$('be').textContent=r.be?(Math.ceil(r.be*100-1e-6)/100).toFixed(2)+'x':'none';$('c').textContent=m(r.c);$('mx').textContent=r.c>0?m(r.c):'none';$('tc').textContent=r.t>0?m(r.t):'none';$('tr').textContent=x(r.tr);$('rn').textContent=x(r.now);$('pn').textContent=m(r.pn);
-$('msg').textContent=r.c<=0?'You lose money before any ad runs. Fix price, cost or shipping first.':r.pn<0?'You lose '+m(-r.pn)+' on every order. Lower your ad cost or raise your order value.':r.t>0&&p.cpa<=r.t?'You make money and reach your profit goal. You can test a higher budget slowly.':'You make money, but less than your goal. Try bundles to raise order value first.'};
-$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());draw();
+const $=i=>document.getElementById(i),KEY='ad-profit-calculator-2';
+const costs=['cost','ship','fee','cpa','sal','fix','ware','tech','dep','int','goal'],plain=['sales','orders','aov','ret','tax'],all=[...plain,...costs];
+const core={cost:'product cost',ship:'shipping',fee:'fees',cpa:'ad spend',sal:'salaries',fix:'fixed costs'};
+// Units: p = percent of sales, o = money per order, m = money for the whole month.
+const units={cost:'p',ship:'o',fee:'p',cpa:'m',sal:'m',fix:'m',ware:'m',tech:'m',dep:'m',int:'m',goal:'p'};
+const blank=Object.fromEntries(all.map(k=>[k,null]));
+const example={...blank,sales:54000,aov:60,ret:8,cost:30,ship:7,fee:3,cpa:12600,sal:3600,fix:1500,goal:8};
+const exampleRs={...blank,sales:5000000,aov:5000,ret:20,cost:40,ship:250,fee:2,cpa:750000,sal:250000,fix:100000,goal:6};
+let val={...example},unit={...units},view='m',edited=false,bad={},S;
+
+const words={thousand:1e3,k:1e3,lakhs:1e5,lacs:1e5,lkh:1e5,lk:1e5,millions:1e6,mln:1e6,mn:1e6,crores:1e7,crs:1e7,billions:1e9,bn:1e9};
+// Unfinished words count too ("2.3 cro"), so results don't jump while someone is typing.
+const size=w=>{const k=w&&Object.keys(words).find(x=>x.startsWith(w));return w?k&&words[k]:1};
+function parse(t){
+  t=t.toLowerCase().replace(/[,\s%]|\/-?$/g,'').replace(/^(rs\.?|pkr|aed|\$|£|€)/,'').replace(/\.$/,'');
+  if(!t)return null;
+  const x=/^(\d+\.?\d*|\.\d+)([a-z]*)$/.exec(t),n=x&&size(x[2]);
+  return n?x[1]*n:NaN;
+}
+// Any two of sales, orders and order value give the third.
+function solve(){
+  let{sales,orders,aov}=val;
+  if(sales&&orders)aov=sales/orders;
+  else if(sales&&aov)orders=sales/aov;
+  else if(aov&&orders)sales=aov*orders;
+  return{sales:sales||0,orders:orders||0,aov:aov||0,d:1-(val.ret||0)/100};
+}
+const base=u=>u==='p'?100:u==='o'?S.aov:S.sales;
+const onDelivered=(k,u)=>(k==='cost'||k==='fee')&&u!=='m'?S.d:1;
+// Every cost becomes a share of sales, so any mix of units adds up. null = cannot be worked out yet.
+const share=k=>!val[k]?0:base(unit[k])?val[k]/base(unit[k])*onDelivered(k,unit[k]):null;
+const inUnit=(k,u)=>{const x=share(k),f=onDelivered(k,u);return x==null||!base(u)||!f?null:x/f*base(u)};
+
+function draw(){
+  S=solve();
+  const cur=$('cur').value,c=cur.trim(),rs=cur==='Rs ',dec=rs?0:2;
+  const num=x=>{const t=Math.abs(x).toLocaleString('en',{minimumFractionDigits:dec,maximumFractionDigits:dec});return(x<0&&/[1-9]/.test(t)?'-':'')+t};
+  const m=x=>{const a=Math.abs(x),neg=x<0?'-':'',r=n=>n.toLocaleString('en',{maximumFractionDigits:2});
+    if(rs&&a>=1e7)return neg+'Rs '+r(a/1e7)+' crore';if(rs&&a>=1e5)return neg+'Rs '+r(a/1e5)+' lakh';
+    const t=num(x);return t[0]==='-'?'-'+cur+t.slice(1):cur+t};
+  const pc=x=>{const t=(Math.round(x*1000)/10+0).toFixed(1).replace('.0','');return(t==='-0'?'0':t)+'%'};
+  // A monthly total under Rs 1,000 almost always means a missing "lakh" or "crore".
+  const tiny=k=>rs&&val[k]>0&&val[k]<1000&&(k==='sales'||unit[k]==='m');
+  const hint=(k,t)=>{if(tiny(k)&&!bad[k]){$(k+'-h').className='bad';$(k+'-h').textContent='Only Rs '+val[k].toLocaleString('en')+'? Add k, lakh or cr';return}const h=$(k+'-h');h.className=bad[k]?'bad':'';h.textContent=bad[k]?'Type a number, like '+(rs?'33 lakh':'5000'):t};
+
+  // Hints and unit buttons
+  $('sales-s').textContent=$('aov-s').textContent=c;
+  for(const k of['sales','orders','aov'])$(k).placeholder=val[k]==null&&S[k]?Math.round(S[k]).toLocaleString('en'):'';
+  hint('sales',val.sales==null?(S.sales?'Worked out: '+m(S.sales):''):rs&&val.sales>=1e5?'= '+m(val.sales):'');
+  hint('orders',val.orders==null&&S.orders?'Worked out for you':'');
+  hint('aov',val.aov==null&&S.aov?'Worked out for you':'');
+  hint('ret',S.sales?'= '+m(S.sales*(1-S.d))+' a month':'');hint('tax','Percent of profit, not of sales');
+  for(const k of costs){
+    const sel=$(k+'-u'),o=[['p','%'],['o',c+' / order'],['m',c+' / month']];
+    if(sel.dataset.c!==c){sel.replaceChildren(...o.map(([v,t])=>new Option(t,v)));sel.dataset.c=c}
+    sel.value=unit[k];
+    let t='';
+    if(val[k]!=null){
+      if(share(k)==null)t=unit[k]==='o'?'Add average order value first':'Add sales last month first';
+      else t='= '+[['p',x=>pc(x/100)],['o',x=>m(x)+' an order'],['m',x=>m(x)+' a month']].filter(([u])=>u!==unit[k]).map(([u,f])=>{const x=inUnit(k,u);return x==null?'':f(x)}).filter(Boolean).join(' or ');
+      if(t==='= ')t='';
+    }
+    hint(k,t);
+  }
+
+  // Income statement, as shares of sales
+  const q=k=>share(k)||0,lines=[],line=(t,k,x)=>lines.push({t,x:-x,empty:val[k]==null}),total=(t,x,s)=>lines.push({t,x,s,total:true});
+  const net=S.d,gross=net-q('cost'),cm1=gross-q('ship')-q('ware')-q('fee'),cm2=cm1-q('cpa')-q('tech'),ebitda=cm2-q('sal')-q('fix'),ebit=ebitda-q('dep'),pbt=ebit-q('int'),tax=Math.max(0,pbt)*(val.tax||0)/100;
+  total('Sales',1,'All orders placed');line('Cancelled or returned','ret',1-net);
+  total('Delivered sales',net,'Money that really comes in');line('Product cost (COGS)','cost',q('cost'));
+  total('Gross margin',gross,'After buying or making the product');line('Shipping and packing','ship',q('ship'));line('Warehousing','ware',q('ware'));line('Payment and platform fees','fee',q('fee'));
+  total('Contribution margin 1',cm1,'After getting the order to the customer');line('Ad spend','cpa',q('cpa'));line('Software and technology','tech',q('tech'));
+  total('Contribution margin 2',cm2,'After ads. This pays your team and rent');line('Salaries','sal',q('sal'));line('Rent and other fixed costs','fix',q('fix'));
+  total('EBITDA',ebitda,'Profit from running the business');line('Depreciation','dep',q('dep'));
+  total('EBIT',ebit,'After equipment losing value');line('Loan interest','int',q('int'));
+  total('Profit before tax',pbt);line('Tax','tax',tax);total('Profit after tax',pbt-tax,'The money you keep');
+  if(val.goal&&share('goal')!=null){const gap=pbt-q('goal');lines.push({t:'Your goal before tax',x:q('goal'),goal:1},{t:gap<-1e-9?'Short of your goal':'Above your goal',x:gap,goal:1})}
+
+  const v=view==='m'?(S.sales?'m':S.aov?'o':''):(S.aov?'o':S.sales?'m':''),by=v==='m'?S.sales:v==='o'?S.aov:0;
+  $('vb').querySelectorAll('button').forEach(b=>{b.disabled=!base(b.dataset.view);b.setAttribute('aria-pressed',b.dataset.view===v)});
+  $('ch').textContent=by?c:'';
+  $('tb').replaceChildren(...lines.map(l=>{
+    const tr=document.createElement('tr'),add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;tr.append(e);return e};
+    tr.className=l.total?'t'+(l.t==='Profit after tax'?' last':'')+(l.x<-1e-9?' neg':''):l.goal?'goal'+(l.x<-1e-9?' neg':''):l.empty?'e':'';
+    if(!l.goal)tr.style.setProperty('--w',Math.min(100,Math.abs(l.x)*100)+'%');
+    const h=add('th',l.t);h.scope='row';if(l.s){const s=document.createElement('small');s.textContent=l.s;h.append(s)}
+    add('td',by?(l.empty?'-':num(l.x*by)):'');add('td',l.empty?'-':pc(l.x));return tr}));
+
+  // Where every 100 goes. When costs are more than sales, the bar shows all costs and a line marks where sales end.
+  const keep=pbt-tax,known=val.cost!=null&&share('cost')!=null,lost=keep<-1e-9,h=x=>{const v=Math.round(Math.abs(x)*1000)/10;return cur.replace(' ','\u00a0')+(v%1?v.toFixed(rs?1:2):v)};
+  const parts=[['Cancelled or returned',1-net,'#d5dae1'],['Product cost',q('cost'),'#0f1b2d','#fff'],['Delivery and fees',q('ship')+q('ware')+q('fee'),'#53688a','#fff'],['Ad spend',q('cpa'),'#7fa3d6'],['Salaries and running costs',q('sal')+q('fix')+q('tech')+q('dep')+q('int'),'#a9b6c8'],['Tax',tax,'#e9d8a6']].filter(x=>x[1]>1e-9);
+  if(keep>1e-9)parts.push(known?['Profit you keep',keep,'#f0997b']:['Left so far, before product cost',keep,'#f1f5fb']);
+  const full=parts.reduce((a,x)=>a+x[1],0)||1;
+  $('hs').textContent=!known?'Add your product cost to see what you keep.':lost?'For every '+h(1)+' in sales, you lose '+h(keep)+'.':'For every '+h(1)+' in sales, you keep '+h(keep)+'.';
+  $('st').replaceChildren(...parts.map(([,x,c,ink])=>{const e=document.createElement('div');e.style.cssText='flex:'+x+' 1 0;background:'+c+';color:'+(ink||'#0f1b2d');if(x/full>=.08)e.textContent=Math.round(x*100);return e}));
+  if(lost){const e=document.createElement('em');e.style.left=100/full+'%';$('st').append(e)}
+  $('lg').replaceChildren(...parts.concat(lost&&known?[['Loss (costs past the red line)',keep,'','','bad']]:[]).map(([t,x,c,,cl])=>{const e=document.createElement('li'),i=document.createElement('i'),b=document.createElement('b');if(cl)e.className=cl;i.style.background=c||'none';if(!c)i.style.borderLeft='3px dashed #a3211a';b.textContent=(cl?'-':'')+h(x);e.append(i,t,b);return e}));
+
+  // Ads summary
+  const ads=q('cpa'),room=pbt+ads,target=room-q('goal'),need=x=>x>1e-9?(Math.ceil(100/x-1e-6)/100).toFixed(2)+'x':'none';
+  const show=x=>x<=1e-9?'none':S.sales?m(x*S.sales):S.aov?m(x*S.aov):pc(x);
+  // The big number follows the goal. With no goal (or 0) it is the break-even ROAS.
+  const aim=q('goal')>0?target:room,can=aim>1e-9,most=Math.floor(room*1000+1e-6)/1000;
+  $('bl').textContent=q('goal')>0?'ROAS you need for your goal':'ROAS you need to break even';
+  $('be').textContent=can?need(aim):'Not possible';$('be').className=can?'':'no';$('tcr').hidden=!q('goal');$('rn').textContent=ads?(1/ads).toFixed(2)+'x':'none';
+  $('an').textContent=show(ads);$('mx').textContent=show(room);$('mxr').hidden=!(S.sales&&S.aov);$('mo').textContent=room>0?m(room*S.aov):'none';
+  $('tc').textContent=show(target);$('tr').textContent=need(room);
+  $('pn').textContent=S.sales?m(pbt*S.sales):S.aov?m(pbt*S.aov):pc(pbt);
+  const waiting=costs.filter(k=>share(k)==null),none=!costs.some(k=>val[k]);
+  // Without a product cost, a break-even number would look far too good.
+  if(share('cost')==null||val.cost==null)for(const i of['be','mx','mo','tc','tr','pn']){$(i).textContent='-';$(i).className=''}
+  else if(q('goal')>0&&!bad.goal){
+    const h=$('goal-h');h.className=can?'':'bad';
+    h.textContent=can?h.textContent+'. Needs '+need(aim)+' ROAS':room>1e-9?'Not possible. The most you can make is '+pc(most)+', even with no ads':'Not possible. These costs leave no profit, even with no ads';
+  }
+  const fixed=q('sal')+q('fix')+q('dep')+q('int');
+  for(const[i,o]of[['b1','be'],['b2','rn'],['b3','pn']])$(i).textContent=$(o).textContent;
+  let msg;
+  if(none)msg='Type your costs to start.';
+  else if(val.cost!=null&&share('cost')==null)msg='Fill in your sales first, so your product cost can be counted.';
+  else if(val.cost==null)msg='Add your product cost to see if you really make money.';
+  else if(cm1-q('tech')<=0)msg='You lose money before any ad runs. Fix price, product cost or shipping first.';
+  else if(cm2<=1e-9)msg='Ads take more than your orders leave. '+(room>1e-9?'Bring ad spend below '+show(room)+' ('+pc(room)+' of sales) to stop losing money.':'Even with no ads, salaries and fixed costs are not covered yet.');
+  else if(pbt<-1e-9)msg='Your orders make money, but not enough to cover salaries and fixed costs.'+(S.orders?' At this ad cost you need about '+Math.ceil(S.orders*fixed/cm2-1e-6).toLocaleString('en')+' orders a month to break even.':'');
+  else if(!val.goal)msg='You make money. Add a profit goal to see how much more you can spend on ads.';
+  else if(ads<=target+1e-9)msg='You make money and reach your profit goal. You can test a higher budget slowly.';
+  else if(target<=1e-9)msg='You make money, but this goal is not possible with these costs, even with no ads. The most you could make is '+pc(most)+' of sales.';
+  else msg='You make money, but less than your goal. To reach it, bring ad spend down to '+show(target)+', or raise your order value with bundles.';
+  $('msg').textContent=msg;
+  const empty=Object.keys(core).filter(k=>val[k]==null).map(k=>core[k]);
+  $('note').textContent=none?'':[waiting.length?'Some costs are not counted yet. Look for "Add ... first" under the boxes.':'',empty.length?'Empty and counted as zero: '+empty.join(', ')+'. Your real profit may be lower.':''].filter(Boolean).join(' ');
+}
+// The two sales boxes changed last are kept. The oldest one is worked out again, so every change counts.
+let recent=['aov','orders','sales'];
+const trio=k=>{
+  if(!recent.includes(k)||!val[k])return;
+  recent=[k,...recent.filter(x=>x!==k)];
+  if(recent.every(x=>val[x])){val[recent[2]]=null;$(recent[2]).value='';bad[recent[2]]=false}
+};
+const text=k=>val[k]==null?'':(Math.round(val[k]*100)/100).toLocaleString('en');
+const fill=()=>{for(const k of all)$(k).value=text(k);bad={}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({val,unit,view,cur:$('cur').value}))}catch{}};
+const setUnit=(k,u)=>{const x=val[k]==null?null:inUnit(k,u);if(val[k]!=null&&x==null)return val[k]===0?(unit[k]=u):null;val[k]=x;unit[k]=u};
+const done=()=>{draw();if(edited)save()};
+
+for(const k of all){
+  $(k).inputMode=k==='ret'||k==='tax'?'decimal':'text';
+  $(k).addEventListener('focus',e=>e.target.select());
+  $(k).addEventListener('input',e=>{const n=parse(e.target.value);bad[k]=Number.isNaN(n);val[k]=bad[k]?null:n!=null&&(k==='ret'||k==='tax')?Math.min(100,n):n;trio(k);edited=true;done()});
+  $(k).addEventListener('change',e=>{if(!bad[k])e.target.value=text(k)});
+}
+for(const k of costs)$(k+'-u').addEventListener('change',e=>{
+  const u=e.target.value;
+  // Convert when possible. If a base number is missing, keep what was typed and ask for it.
+  if(val[k]!=null&&inUnit(k,u)==null)unit[k]=u;else setUnit(k,u);
+  if(!bad[k])$(k).value=text(k);edited=true;done();
+});
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>{for(const k of costs){setUnit(k,b.dataset.all);if(!bad[k])$(k).value=text(k)}edited=true;done()}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;done()}));
+$('cur').addEventListener('change',e=>{if(!edited){val={...(e.target.value==='Rs '?exampleRs:example)};unit={...units};fill()}done()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('clear').addEventListener('click',()=>{val={...blank};edited=true;fill();done();$('sales').focus()});
+try{
+  const o=JSON.parse(localStorage.getItem(KEY));
+  if(o&&o.val){
+    for(const k of all)val[k]=Number.isFinite(o.val[k])?o.val[k]:null;
+    for(const k of costs)if(['p','o','m'].includes(o.unit?.[k]))unit[k]=o.unit[k];
+    view=o.view==='o'?'o':'m';edited=true;
+  }else{
+    // Numbers saved by the earlier version
+    const old=JSON.parse(localStorage.getItem('ad-profit-calculator'));
+    if(old&&old.val){val={...blank};for(const k of['orders','ret','cost','ship','fee','cpa','goal','sal','fix']){if(Number.isFinite(old.val[k]))val[k]=old.val[k];if(k in unit)unit[k]=old.unit==='p'?'p':k==='sal'||k==='fix'?'m':'o'}val.aov=Number.isFinite(old.val.price)?old.val.price:null;$('cur').value=old.cur;edited=true}
+  }
+  if(o?.cur)$('cur').value=o.cur;if(!$('cur').value)$('cur').value='$';
+}catch{}
+if(['ware','tech','dep','int','tax'].some(k=>val[k]))$('more').open=true;
+if(val.sales&&val.orders&&val.aov)val.aov=null;
+fill();draw();
 }
 </script></body></html>
