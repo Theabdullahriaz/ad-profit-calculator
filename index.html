@@ -23,7 +23,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;
 .pl{border-top:1.5px solid #d5deea;padding-top:26px}.pl .b{margin:0 0 16px}.pl table{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 0}.pl thead,.pl tbody{display:contents}
 .pl tr{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;position:relative;z-index:0;min-height:42px}.pl tr::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0);background:#e3e7ed;z-index:-1}
 .pl th,.pl td{padding:7px 12px;text-align:right;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}.pl th:first-child{text-align:left;white-space:normal;padding-left:32px}.pl thead tr{min-height:0}.pl thead *{font-size:14px;color:#4c5d70;padding-block:0}.pl thead th:first-child{padding-left:12px}
-.pl .t{background:#f1f5fb}.pl .t::before{background:#cfe0f8}.pl .t>*{font-weight:700;font-size:18px;padding-block:9px}.pl .t th:first-child,.pl .goal th:first-child{padding-left:12px}.pl .t small{display:block;font-weight:400;min-height:0;color:#33445a}.pl .e>*{color:#5b6b7c}.pl .goal>*{font-weight:700}
+.pl .t{background:#f1f5fb}.pl .t::before{background:#cfe0f8}.pl .t>*{font-weight:700;font-size:18px;padding-block:9px}.pl .t th:first-child,.pl .goal th:first-child{padding-left:12px}.pl .t small{display:block;font-weight:400;min-height:0;color:#33445a}.pl tbody small{display:block;min-height:0}.pl .e>*{color:#5b6b7c}.pl .goal>*{font-weight:700}
 .pl .last::before{background:#7fa3d6}.pl .neg::before{background:#f9d5d0}.pl .neg td{color:#a3211a}
 .hn{margin:24px 0 30px}.hn p{font:400 clamp(22px,4.4vw,30px)/1.2 Anton,Impact,sans-serif;max-width:none;margin-bottom:14px}.st{display:flex;gap:2px;height:76px;position:relative}.st div{display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden}
 .st em{position:absolute;inset:-6px auto -6px 0;border-left:3px dashed #a3211a}.lg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 32px}.lg li{display:flex;align-items:center;gap:10px;min-height:32px}.lg i{width:16px;height:16px;flex:none}.lg b{margin-left:auto;white-space:nowrap}.lg .bad{color:#a3211a}
@@ -42,14 +42,14 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;
 <section><h1>What can you pay for one order?</h1><p>Many stores with a "good" ROAS still lose money. Put in your numbers and see the lowest ROAS you need.</p>
 <form id="f">
 <fieldset><legend>Your sales</legend><p>Fill any two of sales, orders and order value. The third is worked out for you. Short forms like 2.3 cr, 23m or 50k work. Only have percentages? Leave them empty.</p><div class="g">
-<div><label for="cur">Currency</label><span class="i"><select id="cur"><option value="$">US dollar</option><option value="£">British pound</option><option value="€">Euro</option><option value="AED ">UAE dirham</option><option value="Rs ">Pakistani rupee</option></select></span><small></small></div>
+<div><label for="cur">Currency</label><span class="i"><select id="cur"><option value="$">US dollar</option><option value="£">British pound</option><option value="€">Euro</option><option value="AED ">UAE dirham</option><option value="Rs ">Pakistani rupee</option></select></span><small>Changes the symbol, not your numbers</small></div>
 <div><label for="sales">Sales last month</label><span class="i"><input id="sales" type="text" autocomplete="off"><i id="sales-s"></i></span><small id="sales-h"></small></div>
 <div><label for="orders">Orders last month</label><span class="i"><input id="orders" type="text" autocomplete="off"><i id="orders-s"></i></span><small id="orders-h"></small></div>
 <div><label for="aov">Average order value</label><span class="i"><input id="aov" type="text" autocomplete="off"><i id="aov-s"></i></span><small id="aov-h"></small></div>
 <div><label for="ret">Cancelled or returned</label><span class="i"><input id="ret" type="text" autocomplete="off"><i id="ret-s">%</i></span><small id="ret-h"></small></div>
 </div></fieldset>
 <fieldset><legend>Your costs</legend><p>Use the blue button in each box to say what your number is: a percent of sales, an amount per order, or a total for the month.</p>
-<div class="b" style="margin-bottom:16px"><span>Set all to</span><button type="button" data-all="p">%</button><button type="button" data-all="o">Per order</button><button type="button" data-all="m">Per month</button></div><div class="g">
+<div class="b" style="margin-bottom:16px"><span>Set all to</span><button type="button" data-all="p">%</button><button type="button" data-all="o">Per order</button><button type="button" data-all="m">Per month</button><small id="alln" role="status" style="flex-basis:100%;min-height:0"></small></div><div class="g">
 <div><label for="cost">Product cost</label><span class="i"><input id="cost" type="text" autocomplete="off"><select class="u" id="cost-u" aria-label="Product cost: unit"></select></span><small id="cost-h"></small></div>
 <div><label for="ship">Shipping and packing</label><span class="i"><input id="ship" type="text" autocomplete="off"><select class="u" id="ship-u" aria-label="Shipping and packing: unit"></select></span><small id="ship-h"></small></div>
 <div><label for="fee">Payment and platform fees</label><span class="i"><input id="fee" type="text" autocomplete="off"><select class="u" id="fee-u" aria-label="Payment and platform fees: unit"></select></span><small id="fee-h"></small></div>
@@ -139,9 +139,9 @@ function draw(){
   // Hints and unit buttons
   $('sales-s').textContent=$('aov-s').textContent=c;
   for(const k of['sales','orders','aov'])$(k).placeholder=val[k]==null&&S[k]?Math.round(S[k]).toLocaleString('en'):'';
-  hint('sales',val.sales==null?(S.sales?'Worked out: '+m(S.sales):''):rs&&val.sales>=1e5?'= '+m(val.sales):'');
-  hint('orders',val.orders==null&&S.orders?'Worked out for you':'');
-  hint('aov',val.aov==null&&S.aov?'Worked out for you':'');
+  hint('sales',val.sales==null?(S.sales?'Worked out from orders × order value: '+m(S.sales):''):rs&&val.sales>=1e5?'= '+m(val.sales):'');
+  hint('orders',val.orders==null&&S.orders?'Worked out from sales ÷ order value':'');
+  hint('aov',val.aov==null&&S.aov?'Worked out from sales ÷ orders':'');
   hint('ret',S.sales?'= '+m(S.sales*(1-S.d))+' a month':'');hint('tax','Percent of profit, not of sales');
   for(const k of costs){
     const sel=$(k+'-u'),o=[['p','%'],['o',c+' / order'],['m',c+' / month']];
@@ -157,11 +157,11 @@ function draw(){
   }
 
   // Income statement, as shares of sales
-  const q=k=>share(k)||0,lines=[],line=(t,k,x)=>lines.push({t,x:-x,empty:val[k]==null}),total=(t,x,s)=>lines.push({t,x,s,total:true});
+  const q=k=>share(k)||0,lines=[],line=(t,k,x,d)=>lines.push({t,x:-x,empty:val[k]==null,s:d&&val[k]&&unit[k]!=='m'&&S.d<1?'Only on delivered orders'+(unit[k]==='p'?': '+pc(val[k]/100)+' of '+pc(S.d):''):''}),total=(t,x,s)=>lines.push({t,x,s,total:true});
   const net=S.d,gross=net-q('cost'),cm1=gross-q('ship')-q('ware')-q('fee'),cm2=cm1-q('cpa')-q('tech'),ebitda=cm2-q('sal')-q('fix'),ebit=ebitda-q('dep'),pbt=ebit-q('int'),tax=Math.max(0,pbt)*(val.tax||0)/100;
   total('Sales',1,'All orders placed');line('Cancelled or returned','ret',1-net);
-  total('Delivered sales',net,'Money that really comes in');line('Product cost (COGS)','cost',q('cost'));
-  total('Gross margin',gross,'After buying or making the product');line('Shipping and packing','ship',q('ship'));line('Warehousing','ware',q('ware'));line('Payment and platform fees','fee',q('fee'));
+  total('Delivered sales',net,'Money that really comes in');line('Product cost (COGS)','cost',q('cost'),'cost');
+  total('Gross margin',gross,'After buying or making the product');line('Shipping and packing','ship',q('ship'));line('Warehousing','ware',q('ware'));line('Payment and platform fees','fee',q('fee'),'fee');
   total('Contribution margin 1',cm1,'After getting the order to the customer');line('Ad spend','cpa',q('cpa'));line('Software and technology','tech',q('tech'));
   total('Contribution margin 2',cm2,'After ads. This pays your team and rent');line('Salaries','sal',q('sal'));line('Rent and other fixed costs','fix',q('fix'));
   total('EBITDA',ebitda,'Profit from running the business');line('Depreciation','dep',q('dep'));
@@ -223,12 +223,12 @@ function draw(){
   const empty=Object.keys(core).filter(k=>val[k]==null).map(k=>core[k]);
   $('note').textContent=none?'':[waiting.length?'Some costs are not counted yet. Look for "Add ... first" under the boxes.':'',empty.length?'Empty and counted as zero: '+empty.join(', ')+'. Your real profit may be lower.':''].filter(Boolean).join(' ');
 }
-// The two sales boxes changed last are kept. The oldest one is worked out again, so every change counts.
-let recent=['aov','orders','sales'];
+// Only two of the three sales boxes are needed. Typing a third one replaces orders or order value, never the sales total.
+let recent=['aov','orders'];
 const trio=k=>{
-  if(!recent.includes(k)||!val[k])return;
-  recent=[k,...recent.filter(x=>x!==k)];
-  if(recent.every(x=>val[x])){val[recent[2]]=null;$(recent[2]).value='';bad[recent[2]]=false}
+  if(!['sales','orders','aov'].includes(k)||!val[k])return;
+  if(k!=='sales')recent=[k,...recent.filter(x=>x!==k)];
+  if(val.sales&&val.orders&&val.aov){const x=recent[1];val[x]=null;$(x).value='';bad[x]=false}
 };
 const text=k=>val[k]==null?'':(Math.round(val[k]*100)/100).toLocaleString('en');
 const fill=()=>{for(const k of all)$(k).value=text(k);bad={}};
@@ -239,7 +239,7 @@ const done=()=>{draw();if(edited)save()};
 for(const k of all){
   $(k).inputMode=k==='ret'||k==='tax'?'decimal':'text';
   $(k).addEventListener('focus',e=>e.target.select());
-  $(k).addEventListener('input',e=>{const n=parse(e.target.value);bad[k]=Number.isNaN(n);val[k]=bad[k]?null:n!=null&&(k==='ret'||k==='tax')?Math.min(100,n):n;trio(k);edited=true;done()});
+  $(k).addEventListener('input',e=>{const n=parse(e.target.value);bad[k]=Number.isNaN(n);$('alln').textContent='';val[k]=bad[k]?null:n!=null&&(k==='ret'||k==='tax')?Math.min(100,n):n;trio(k);edited=true;done()});
   $(k).addEventListener('change',e=>{if(!bad[k])e.target.value=text(k)});
 }
 for(const k of costs)$(k+'-u').addEventListener('change',e=>{
@@ -248,11 +248,12 @@ for(const k of costs)$(k+'-u').addEventListener('change',e=>{
   if(val[k]!=null&&inUnit(k,u)==null)unit[k]=u;else setUnit(k,u);
   if(!bad[k])$(k).value=text(k);edited=true;done();
 });
-document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>{for(const k of costs){setUnit(k,b.dataset.all);if(!bad[k])$(k).value=text(k)}edited=true;done()}));
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>{for(const k of costs){setUnit(k,b.dataset.all);if(!bad[k])$(k).value=text(k)}edited=true;done();
+  $('alln').textContent=costs.some(k=>val[k]&&unit[k]!==b.dataset.all)?'Some numbers stayed the same. Add '+(b.dataset.all==='m'?'sales last month':b.dataset.all==='o'?'average order value':'your sales numbers')+' first, so they can convert.':'';}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;done()}));
 $('cur').addEventListener('change',e=>{if(!edited){val={...(e.target.value==='Rs '?exampleRs:example)};unit={...units};fill()}done()});
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('clear').addEventListener('click',()=>{val={...blank};edited=true;fill();done();$('sales').focus()});
+$('clear').addEventListener('click',()=>{$('alln').textContent='';val={...blank};edited=true;fill();done();$('sales').focus()});
 try{
   const o=JSON.parse(localStorage.getItem(KEY));
   if(o&&o.val){
